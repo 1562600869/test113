@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人知识库管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <h1>📚 个人知识库</h1>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="全文搜索...">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            <button id="newNoteBtn" class="btn btn-primary">+ 新建笔记</button>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>📁 笔记列表</h3>
+                    <div id="noteList" class="note-list"></div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>🏷️ 标签云</h3>
+                    <div id="tagCloud" class="tag-cloud"></div>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <div id="editorView" class="view active">
+                    <div class="editor-header">
+                        <input type="text" id="noteTitle" placeholder="笔记标题">
+                        <div class="editor-actions">
+                            <button id="saveNoteBtn" class="btn btn-success">保存</button>
+                            <button id="deleteNoteBtn" class="btn btn-danger">删除</button>
+                            <button id="showVersionsBtn" class="btn btn-secondary">历史版本</button>
+                        </div>
+                    </div>
+                    <div class="tags-input">
+                        <input type="text" id="tagsInput" placeholder="标签（用逗号分隔）">
+                        <div id="tagsDisplay" class="tags-display"></div>
+                    </div>
+                    <div class="editor-split">
+                        <textarea id="noteContent" placeholder="在这里输入 Markdown 内容...&#10;&#10;使用 [[笔记标题]] 创建双向链接"></textarea>
+                        <div id="previewPane" class="preview-pane">
+                            <div class="preview-title">预览</div>
+                            <div id="markdownPreview" class="markdown-content"></div>
+                        </div>
+                    </div>
+                    <div class="links-section">
+                        <div class="links-column">
+                            <h4>📤 出站链接</h4>
+                            <div id="outgoingLinks" class="links-list"></div>
+                        </div>
+                        <div class="links-column">
+                            <h4>📥 入站链接</h4>
+                            <div id="incomingLinks" class="links-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="graphView" class="view">
+                    <div class="graph-header">
+                        <h3>🧠 知识图谱</h3>
+                        <button id="refreshGraphBtn" class="btn btn-secondary">刷新</button>
+                    </div>
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+
+                <div id="versionsModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>📜 历史版本</h3>
+                            <button id="closeVersionsBtn" class="btn-close">&times;</button>
+                        </div>
+                        <div id="versionsList" class="versions-list"></div>
+                        <div id="versionContent" class="version-content">
+                            <h4>版本内容</h4>
+                            <div id="versionPreview" class="markdown-content"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <nav class="bottom-nav">
+            <button id="showEditorBtn" class="nav-btn active">📝 编辑器</button>
+            <button id="showGraphBtn" class="nav-btn">🧠 图谱</button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
